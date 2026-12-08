@@ -1,0 +1,4 @@
+{
+  "description": "Human in the loop: các tool Claude dùng để giao việc, nơi các việc chờ bạn, và việc chuyển câu trả lời của bạn tới Claude",
+  "modules": ["./register.tsx"]
+}

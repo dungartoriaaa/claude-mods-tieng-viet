@@ -1,0 +1,58 @@
+{
+  "name": "cache-tax",
+  "version": "2.5.1-vi.1",
+  "description": "Mod Claude Code giữ ấm prompt cache một giờ trong lúc bạn nghỉ và hỏi trước khi gửi lúc cache đã nguội, kèm chi phí ghi lại ước tính. Việc giữ ấm gửi request tới model và tốn token. Cần Claude Code 2.1.287 trở lên.",
+  "author": {
+    "name": "Karan Bansal",
+    "url": "https://karanbansal.in/"
+  },
+  "homepage": "https://cachetax.aidojo.si/",
+  "repository": "https://github.com/karanb192/cache-tax",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-mods",
+    "prompt-caching",
+    "prompt-cache",
+    "keepwarm",
+    "cache-cost",
+    "cost-visibility"
+  ],
+  "userConfig": {
+    "headless": {
+      "type": "string",
+      "title": "Prompt headless",
+      "description": "guard (mặc định): giữ guard chặn gửi lúc cache nguội cho prompt từ CLI và SDK. send: cho prompt SDK không tương tác đi qua mà không hỏi, trừ khi đã đặt guard refuse hoặc guard limits. Prompt do người gửi từ xa vẫn giữ guard.",
+      "default": "guard",
+      "options": ["guard", "send"]
+    },
+    "autoWarm": {
+      "type": "string",
+      "title": "Tự động keepwarm",
+      "description": "on: sau khi bạn trả một lần ghi cache nguội, keepwarm tự bật trong ba giờ (mặc định). off: keepwarm chỉ chạy khi bạn bật bằng /keepwarm.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "pingFloor": {
+      "type": "number",
+      "title": "Mức sàn ping",
+      "description": "Giới hạn chi phí ping của mỗi lần nghỉ ở mức chi phí ghi lại ước tính chia cho số này, tính cả ping kế tiếp ước tính. Mặc định là 2; 0 để tắt giới hạn. Ping đầu tiên chưa có biên nhận để ước tính.",
+      "default": 2,
+      "min": 0
+    },
+    "display": {
+      "title": "Hiển thị",
+      "description": "Nơi cache-tax hiện trạng thái. band: dòng phía trên ô prompt (mặc định). status: mục trạng thái bên dưới ô prompt, không có dòng phía trên.",
+      "type": "string",
+      "options": [
+        "band",
+        "status"
+      ],
+      "default": "band"
+    }
+  },
+  "types": "./types/index.d.ts"
+}

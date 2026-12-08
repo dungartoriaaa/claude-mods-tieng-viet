@@ -1,0 +1,320 @@
+{
+  "name": "filetree",
+  "version": "0.9.2-vi.1",
+  "description": "Cây tệp kiểu IDE cho Claude Code, cho thấy Claude đang làm gì và ở chỗ nào trong các tệp",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Kurt Buhler"
+  },
+  "repository": "https://github.com/data-goblin/claude-code-filetree",
+  "keywords": [
+    "file-tree",
+    "git",
+    "mod",
+    "pane"
+  ],
+  "userConfig": {
+    "activity": {
+      "type": "string",
+      "title": "Hoạt động của Claude",
+      "description": "Hoạt động tệp nào của Claude lấp lánh (shimmer) trong cây: tệp được đọc bằng tool Read hoặc các lệnh đọc trong Bash (rg, grep, find, cat) màu tím, tệp được ghi màu cam và thao tác git màu xanh lá",
+      "default": "reads and writes",
+      "options": [
+        "reads and writes",
+        "writes",
+        "reads",
+        "none"
+      ]
+    },
+    "shimmer": {
+      "type": "string",
+      "title": "Shimmer hoạt động",
+      "description": "on: các tệp Claude đọc, ghi và commit lấp lánh trong cây (hiệu ứng shimmer). off: chúng hiện như dòng bình thường, và thư mục vẫn tự mở ra để hiện chúng. Nút Clawd trên thanh đầu của ứng dụng Desktop bật/tắt cài đặt này, và mọi phiên, dù terminal hay Desktop, đều theo nó.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "hidden": {
+      "type": "string",
+      "title": "Tệp ẩn",
+      "description": "show: dotfile và thư mục bắt đầu bằng dấu chấm hiện trong cây, trong ô tìm và trong shimmer của cây. hide: chúng bị loại khỏi cả ba. Nút hình con mắt trên thanh đầu bật/tắt cài đặt này, và mọi phiên đều theo nó.",
+      "default": "show",
+      "options": [
+        "show",
+        "hide"
+      ]
+    },
+    "glyphs": {
+      "type": "string",
+      "title": "Biểu tượng",
+      "description": "Bộ biểu tượng: auto dùng biểu tượng Nerd Font khi máy này có Nerd Fonts 3.2 trở lên, trừ trong ứng dụng desktop, còn lại dùng Unicode thường; plain chỉ dùng Unicode; text giống plain nhưng các nút trên thanh đầu là chữ (lên, cwd, tải lại, tệp ẩn, cột, gập, xem, bỏ chọn), và quay về biểu tượng plain khi pane quá hẹp",
+      "default": "auto",
+      "options": [
+        "auto",
+        "nerd",
+        "plain",
+        "text"
+      ]
+    },
+    "follow": {
+      "type": "string",
+      "title": "Theo Claude",
+      "description": "on: cây cuộn tới chỗ Claude đọc, ghi hoặc commit. off: khung nhìn đứng yên ở chỗ bạn để, chỉ thao tác cuộn của bạn mới di chuyển nó; phần tô sáng vẫn hiện.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "jump": {
+      "type": "string",
+      "title": "Nhảy kéo theo Claude",
+      "description": "tree and Claude: chọn một thư mục bằng z sẽ đổi gốc cây và chuyển phiên tới đó bằng /cd, lệnh này hỏi trước nếu phiên chưa tin cậy thư mục đó. tree: z chỉ đổi gốc cây, Claude vẫn ở nguyên chỗ cũ.",
+      "default": "tree and Claude",
+      "options": [
+        "tree and Claude",
+        "tree"
+      ]
+    },
+    "copy": {
+      "type": "string",
+      "title": "Chuột phải để sao chép",
+      "description": "relative: chuột phải vào một mục sẽ sao chép đường dẫn của nó tính từ gốc cây. absolute: sao chép đường dẫn đầy đủ. Shift+chuột phải sao chép kiểu còn lại. y và Y vẫn sao chép đường dẫn tương đối và tuyệt đối.",
+      "default": "relative",
+      "options": [
+        "relative",
+        "absolute"
+      ]
+    },
+    "work": {
+      "type": "string",
+      "title": "Theo công việc",
+      "description": "on: khi Claude hoặc các subagent ghi từ hai lần trở lên vào một repo git khác trong vài phút, phiên chuyển tới đó bằng /cd ở cuối lượt (hoặc khi rảnh) và cây đi theo; tối đa hai phút một lần, không chuyển khi nhiều repo bận ngang nhau, và không bao giờ chuyển vào thư mục tạm, ~/.claude, ~/.config hay agents vault. off: phiên và cây không bao giờ chuyển sang repo khác; dù bật hay tắt, việc chỉ đọc không bao giờ khiến chúng chuyển. Khi Nhảy kéo theo Claude đặt là tree, chỉ cây chuyển.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "start": {
+      "type": "string",
+      "title": "Mở khi khởi động",
+      "description": "on: pane mở khi phiên bắt đầu. off: pane đóng cho tới khi bạn chạy /filetree.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "focus": {
+      "type": "string",
+      "title": "Lấy focus khi mở",
+      "description": "on: /filetree chuyển bàn phím vào cây khi mở nó. off: bàn phím ở lại ô prompt, nên chính lệnh đó, hoặc phím gán cho nó, sẽ ẩn cây lần nữa; /filetree open, /filetree <path> và cây đang bị che sau tab khác vẫn lấy focus.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "column": {
+      "type": "string",
+      "title": "Cột phải",
+      "description": "Cột phải mặc định hiện gì: date (lần sửa cuối), age (thời gian từ lần sửa cuối, dạng ngắn: now, 12m, 3h, 5d, quá một tuần thì dạng Oct 9 và quá một năm thì kèm năm), size (tệp tính theo byte, thư mục là dung lượng đĩa tính ngầm), loc (số dòng không trống trong mọi tệp văn bản, thư mục là tổng và 0 khi không chứa văn bản, đếm ngầm; tệp nhị phân để trống) hoặc files (số tệp trong mỗi thư mục, đếm ngầm). Nút trên thanh đầu xoay vòng date, age, size, loc và files, và mọi phiên theo giá trị dừng lại cuối cùng; ở chế độ loc, treemap tính kích thước ô theo số dòng.",
+      "default": "date",
+      "options": [
+        "date",
+        "age",
+        "size",
+        "loc",
+        "files"
+      ]
+    },
+    "dates": {
+      "type": "string",
+      "title": "Định dạng ngày",
+      "description": "Cách cột ngày viết một ngày: year-month-day (2026-11-04 15:40), day-month (04-11 15:40) hoặc month-day (11-04 15:40). day-month và month-day bỏ năm. Cột age không đổi.",
+      "default": "year-month-day",
+      "options": [
+        "year-month-day",
+        "day-month",
+        "month-day"
+      ]
+    },
+    "clock": {
+      "type": "string",
+      "title": "Đồng hồ",
+      "description": "Cách cột ngày viết giờ: 24h (15:40) hoặc 12h (3:40 PM).",
+      "default": "24h",
+      "options": [
+        "24h",
+        "12h"
+      ]
+    },
+    "long": {
+      "type": "string",
+      "title": "Tệp dài",
+      "description": "Trong cột loc, tệp có nhiều dòng hơn số này hiện số dòng màu đỏ. off: không bao giờ. Mặc định 500.",
+      "default": "500"
+    },
+    "remote": {
+      "type": "string",
+      "title": "Branch remote",
+      "description": "on: dòng branch hiện branch upstream cạnh số commit đi trước và đi sau. off: chỉ hiện các con số.",
+      "default": "off",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "hints": {
+      "type": "string",
+      "title": "Gợi ý",
+      "description": "on: bên ngoài repo git, một dòng dưới thanh đầu cho biết trạng thái git chỉ có sau khi git init. off: ẩn dòng đó và cây có thêm một dòng.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "collapse": {
+      "type": "string",
+      "title": "Tự thu gọn",
+      "description": "on: các thư mục mà cây mở ra để hiện những gì Claude đọc và ghi sẽ đóng lại 10 giây sau lần cuối Claude chạm vào chúng, trừ khi bạn đã mở hoặc đi vào chúng; bật lên cũng đóng các thư mục đã mở trong lúc tắt. off: chúng vẫn mở. Nút trên thanh công cụ và phím a bật/tắt cài đặt này.",
+      "default": "off",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "headers": {
+      "type": "string",
+      "title": "Tiêu đề cột",
+      "description": "on: một dòng tiêu đề Tên, Git và giá trị dưới thanh tìm kiếm; bấm vào một tiêu đề để sắp xếp giảm dần, tăng dần, rồi tắt. off: ẩn dòng đó.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "spacing": {
+      "type": "string",
+      "title": "Khoảng trống quanh ô tìm",
+      "description": "on: một dòng trống phía trên và phía dưới thanh tìm kiếm. off: thanh tìm kiếm nằm ngay dưới thanh đầu và cây có thêm hai dòng.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "shortcuts": {
+      "type": "string",
+      "title": "Phím tắt",
+      "description": "? trong cây hiện mọi phím, theo nhóm, thay chỗ cây; j, k, các phím mũi tên, f, b và các phím trang dùng để cuộn; nhấn ? lần nữa hoặc bất kỳ phím thao tác nào khác để đóng, và phím đó vẫn thực hiện thao tác. auto: chân pane hiện gợi ý ?: phím tắt. always: danh sách mở cùng pane. off: không có gợi ý. ? hoạt động ở mọi chế độ khi cây đang có focus; gõ trong ô tìm kiếm thì nó chỉ là một ký tự.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "always",
+        "off"
+      ]
+    },
+    "open": {
+      "type": "string",
+      "title": "Mở bằng",
+      "description": "Nhấp đúp hoặc Enter làm gì với một tệp. Để trống: ứng dụng mặc định, kể cả trong tmux. editor: dùng $VISUAL, rồi $EDITOR, rồi vi trong tmux hoặc pane herdr (chỉ Linux/macOS; nơi khác sẽ hiện thông báo). preview: hiện tệp trong pane (phím trái để quay lại; ↗ luôn mở bằng ứng dụng mặc định). Giá trị khác là một lệnh được chạy thay thế: {path} là tệp và {dir} là thư mục chứa nó; nếu không có {path} thì đường dẫn được thêm vào cuối. Các từ tách theo dấu cách, dấu ngoặc kép giữ nguyên một từ, và không có shell nào chạy lệnh. Lệnh nên khởi động trình xem rồi trả về; trên Linux nó chạy tách rời.",
+      "default": ""
+    },
+    "binaries": {
+      "type": "string",
+      "title": "Tệp nhị phân",
+      "description": "Nhấp đúp hoặc Enter làm gì với ảnh, âm thanh, video, PDF, tài liệu văn phòng, tệp nén, font hoặc tệp đã biên dịch khi Mở bằng là một editor hoặc lệnh. Open with: đưa cho editor hoặc lệnh đó như mọi tệp khác. default app: mở bằng ứng dụng mặc định cho loại tệp, như thể Mở bằng để trống, nên editor code trong Mở bằng nhận code còn hệ thống nhận ảnh. Loại tệp xác định theo phần mở rộng; preview không bị ảnh hưởng.",
+      "default": "Open with",
+      "options": [
+        "Open with",
+        "default app"
+      ]
+    },
+    "edit": {
+      "type": "string",
+      "title": "Sửa bằng",
+      "description": "Phím e làm gì trong xem trước: mở tệp tại dòng trên cùng đang hiện. Để trống: $VISUAL, rồi $EDITOR, rồi vi trong tmux hoặc pane herdr với +line (chỉ Linux/macOS; nơi khác nút e bị ẩn). Giá trị khác là một lệnh giống Mở bằng, trong đó {line} là dòng đó, ví dụ code -g {path}:{line} hoặc zed {path}:{line}.",
+      "default": ""
+    },
+    "diff": {
+      "type": "string",
+      "title": "Diff bằng",
+      "description": "Phím d làm gì trên tệp đã thay đổi, trong cây hoặc trong xem trước. Để trống: hiện diff so với HEAD trong pane, vẽ bằng khung diff của chính Claude Code (tệp untracked hiện như được thêm toàn bộ; nhấn d lần nữa để quay lại tệp). Giá trị khác là một lệnh terminal, chạy trên tệp trong cửa sổ tmux, pane herdr hoặc, trên Linux, một cửa sổ terminal mới qua xdg-terminal-exec, đường dẫn tệp ở cuối. Ví dụ: hunk diff --, lazygit -f, git difftool -y --, nvim -c Gvdiffsplit.",
+      "default": ""
+    },
+    "groups": {
+      "type": "string",
+      "title": "Nhóm diff",
+      "description": "Cách d trên một thư mục sắp xếp các tệp đã thay đổi. folder: nhóm theo thư mục, các tệp test, build và tệp sinh tự động (lockfile, thư mục dist, build và out, *.min.*, snapshot, thư mục test, tệp *.test.* và *_test.*) nằm trong nhóm riêng ở cuối. kind: các tệp khác trước, rồi tới nhóm test, build và tệp sinh tự động. off: một danh sách theo thứ tự của git.",
+      "default": "folder",
+      "options": [
+        "folder",
+        "kind",
+        "off"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "title": "Đích terminal",
+      "description": "Nơi Mở bằng: editor, phím e trong xem trước và lệnh Diff bằng khởi chạy chương trình terminal bên trong tmux hoặc herdr. auto: một cửa sổ tmux mới, hoặc một pane herdr tách sang phải. pane right và pane below tách pane hiện tại; tab mở cửa sổ tmux hoặc tab herdr; workspace mở một session tmux mới và chuyển sang đó, hoặc một workspace herdr mới. Trong tmux, nvim đang chạy trong session được dùng lại dù ở đâu.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "pane right",
+        "pane below",
+        "tab",
+        "workspace"
+      ]
+    },
+    "ignore": {
+      "type": "string",
+      "title": "Bỏ qua",
+      "description": "Tên tệp và thư mục cần loại khỏi cây, ô tìm và shimmer của cây, cách nhau bằng dấu cách hoặc dấu phẩy. Tên khớp chính xác, không dùng ký tự đại diện, ở mọi cấp, giống .git và node_modules có sẵn. Ví dụ: .cache .tmp",
+      "default": ""
+    },
+    "split": {
+      "type": "string",
+      "title": "Pane xem trước",
+      "description": "Vị trí của khung xem trước tách đôi cho tệp dưới con trỏ khi nút trên thanh đầu hoặc phím p bật nó: bottom (dưới cây, trên dòng trạng thái) hoặc top (dưới thanh đầu). Ban đầu nó ẩn; văn bản cuộn bằng con lăn chuột khi trỏ vào, f/b hoặc Page Up/Down; ảnh, khung hình poster của video và các trang PDF hoặc tài liệu văn phòng được vẽ qua kitty graphics protocol ở terminal hỗ trợ, và [ cùng ] lật trang tài liệu.",
+      "default": "bottom",
+      "options": [
+        "bottom",
+        "top"
+      ]
+    },
+    "treemap": {
+      "type": "string",
+      "title": "Treemap",
+      "description": "Khung xem trước tách đôi hiện gì khi đặt trên một thư mục. auto: treemap chính xác tới từng pixel qua kitty graphics protocol trong Ghostty và kitty, bên ngoài tmux và herdr, và treemap dạng ô ký tự ở mọi nơi khác. image: thử treemap pixel ở mọi terminal, quay về dạng ô ký tự khi không hiện được, như trong tmux. cells: luôn dùng treemap dạng ô ký tự. off: không có treemap và không quét dung lượng đĩa.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "image",
+        "cells",
+        "off"
+      ]
+    },
+    "transparent": {
+      "type": "string",
+      "title": "Nền trong suốt",
+      "description": "on (Claude Code 2.1.311 trở lên; bản cũ hơn giữ off): trong terminal, không tô nền phía sau pane hay thanh tìm kiếm của nó, để nền, độ trong suốt và hiệu ứng blur của chính terminal hiện qua; bg trong Bảng màu không được tô ở đó, nhưng vẫn dùng để tô dòng đang chọn và treemap. off: tô bg từ Bảng màu, hoặc nền pane của chính Claude Code khi chưa đặt. Dòng đang chọn và dòng đang trỏ chuột vẫn giữ màu nền dù chọn gì, và ứng dụng Desktop vẫn tô bg từ Bảng màu.",
+      "default": "off",
+      "options": [
+        "on",
+        "off"
+      ]
+    },
+    "palette": {
+      "type": "string",
+      "title": "Bảng màu",
+      "description": "Màu của riêng bạn, phủ lên giao diện Omarchy, sáng hoặc mặc định: các cặp key=#hex cách nhau bằng dấu cách. Các key: fg, bg, accent (thư mục, liên kết), muted (ngày, kích thước), urgent (đã xoá, xung đột), selection (dòng đang chọn), hover (dòng đang trỏ chuột), jump (thư mục ở chế độ nhảy z), added, modified, renamed (trạng thái git), add và del (số dòng). Key bạn bỏ qua giữ màu của giao diện. Ví dụ (Gruvbox Dark Hard): fg=#ebdbb2 bg=#1d2021 accent=#83a598 muted=#928374 urgent=#fb4934 selection=#3c3836 added=#b8bb26 modified=#fabd2f renamed=#83a598 add=#b8bb26 del=#fb4934",
+      "default": ""
+    }
+  },
+  "license": "MIT"
+}
