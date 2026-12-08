@@ -1,9 +1,32 @@
 {
   "name": "mods-tieng-viet",
-  "owner": { "name": "dungartoriaaa" },
+  "owner": {
+    "name": "dungartoriaaa"
+  },
   "plugins": [
-    { "name": "filetree", "source": "./filetree", "description": "Cây thư mục kiểu IDE cho Claude Code (bản tiếng Việt của data-goblin/claude-code-filetree, MIT)" },
-    { "name": "cache-tax", "source": "./cache-tax", "description": "Giữ prompt cache còn ấm và báo giá trước khi gửi lúc cache nguội (bản tiếng Việt của karanb192/cache-tax, MIT)" },
-    { "name": "human-in-the-loop", "source": "./human-in-the-loop", "description": "Claude giao cho bạn những việc chỉ người làm được (bản tiếng Việt của tzafrir/human-in-the-loop, MIT)" }
+    {
+      "name": "filetree",
+      "source": "./filetree",
+      "description": "Cây thư mục kiểu IDE cho Claude Code (bản tiếng Việt của data-goblin/claude-code-filetree, MIT)"
+    },
+    {
+      "name": "cache-tax",
+      "source": "./cache-tax",
+      "description": "Giữ prompt cache còn ấm và báo giá trước khi gửi lúc cache nguội (bản tiếng Việt của karanb192/cache-tax, MIT)"
+    },
+    {
+      "name": "human-in-the-loop",
+      "source": "./human-in-the-loop",
+      "description": "Claude giao cho bạn những việc chỉ người làm được (bản tiếng Việt của tzafrir/human-in-the-loop, MIT)"
+    },
+    {
+      "name": "theo-doi-subagent",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dungartoriaaa/theo-doi-subagent.git",
+        "path": "theo-doi-subagent"
+      },
+      "description": "Pane theo dõi subagent và lệnh shell chạy nền: linh vật pixel, model, mức suy luận, ctx, chi phí, thời gian (mod tự viết, MIT)"
+    }
   ]
 }
